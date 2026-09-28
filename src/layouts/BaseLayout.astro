@@ -59,6 +59,7 @@ const jsonLd = {
         'Single Go binary · Docker image · Homebrew formula',
       ],
       author: { '@id': `${SITE_URL}#org` },
+      creator: { '@id': 'https://peixotomdb.com/#person' },
       publisher: { '@id': `${SITE_URL}#org` },
       isAccessibleForFree: true,
     },
@@ -68,7 +69,8 @@ const jsonLd = {
       name: 'deadLetter Engine',
       url: SITE_URL.toString(),
       logo: new URL('/android-chrome-512x512.png', SITE_URL).toString(),
-      founder: { '@type': 'Person', name: 'Luís Peixoto', url: 'https://github.com/peixotomdb' },
+      // The same person as on peixotomdb.com, so search engines join the two.
+      founder: { '@type': 'Person', '@id': 'https://peixotomdb.com/#person', name: 'Luís Peixoto', url: 'https://peixotomdb.com', sameAs: ['https://github.com/peixotomdb', 'https://linkedin.com/in/peixotomdb'] },
       sameAs: [
         'https://github.com/deadletter-engine',
         'https://github.com/deadletter-engine/deadletter',

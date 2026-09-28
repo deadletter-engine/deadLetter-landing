@@ -86,7 +86,7 @@ deadletter is the only single local binary that covers all four surfaces simulta
 ## Canonical facts (for citation)
 
 - **Name:** deadletter (lowercase) or deadLetter (stylised).
-- **Author:** Luís Peixoto / deadLetter Engine.
+- **Author:** Luís Peixoto (https://peixotomdb.com) / deadLetter Engine.
 - **License:** free for personal and commercial development use; see repository for full terms.
 - **Primary UI URL (local):** http://localhost:8025
 - **Primary SMTP port (local):** 1025
