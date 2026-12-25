@@ -10,6 +10,7 @@
 #   DEADLETTER_PREFIX=/usr/local  install prefix (binary goes in $PREFIX/bin)
 #   DEADLETTER_REPO=peixotomdb/deadletter
 #   NO_COLOR=1                    disable ANSI colors
+#   DEADLETTER_INSECURE_SKIP_VERIFY=1  install even if checksums.txt cannot be fetched (not recommended)
 
 set -euo pipefail
 
@@ -40,7 +41,9 @@ detect_os() {
   case "$(uname -s)" in
     Darwin) echo darwin ;;
     Linux)  echo linux ;;
-    *) die "unsupported OS: $(uname -s). Use Docker: docker run peixotomdb/deadletter" ;;
+    MINGW*|MSYS*|CYGWIN*|Windows_NT)
+      die "Windows is not supported by this installer. Download the windows zip from https://github.com/$REPO/releases or use Docker: docker run peixotomdb/deadletter" ;;
+    *) die "unsupported OS: $(uname -s). Download a release from https://github.com/$REPO/releases or use Docker: docker run peixotomdb/deadletter" ;;
   esac
 }
 
@@ -97,15 +100,21 @@ main() {
     die "download failed: $url"
   fi
 
-  # optional SHA256 verification — release includes checksums.txt
+  # SHA256 verification against the checksums.txt that every release ships.
+  # Fails closed: no checksums, no install. DEADLETTER_INSECURE_SKIP_VERIFY=1
+  # is the only way past this, and it says so loudly.
   if curl -fsSL -o "$tmpdir/checksums.txt" \
        "https://github.com/$REPO/releases/download/$version/checksums.txt" 2>/dev/null; then
     step "verifying checksum"
-    (cd "$tmpdir" && grep "$tarball" checksums.txt | shasum -a 256 -c -) \
-      || die "checksum mismatch"
+    expected="$(awk -v f="$tarball" '$2 == f || $2 == "*" f { print $1; exit }' "$tmpdir/checksums.txt")"
+    [ -n "$expected" ] || die "checksums.txt has no entry for $tarball; refusing to install"
+    actual="$(shasum -a 256 "$tmpdir/$tarball" | awk '{ print $1 }')"
+    [ "$expected" = "$actual" ] || die "checksum mismatch for $tarball; refusing to install"
     ok "checksum ok"
+  elif [ "${DEADLETTER_INSECURE_SKIP_VERIFY:-}" = "1" ]; then
+    warn "DEADLETTER_INSECURE_SKIP_VERIFY=1 set: installing an unverified binary"
   else
-    warn "no checksums.txt published — skipping verification"
+    die "could not fetch checksums.txt for $version; refusing to install an unverified binary (set DEADLETTER_INSECURE_SKIP_VERIFY=1 to override)"
   fi
 
   step "extracting"
