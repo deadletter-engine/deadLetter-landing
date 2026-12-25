@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import emails from '../assets/screenshots/emails.png';
+import webhooks from '../assets/screenshots/webhooks.png';
+import kafka from '../assets/screenshots/kafka.png';
+import redis from '../assets/screenshots/redis.png';
+
+const surfaces = [
+  {
+    id: 'emails', label: 'Email', path: '/emails', img: emails,
+    alt: 'Email inbox with a rendered HTML preview of a captured message',
+    title: 'An SMTP sink that keeps everything',
+    text: 'Point your app at localhost:1025. Every message lands as a raw .eml plus a JSON sidecar, with a sanitized HTML preview, search, export and opt-in replay to a real SMTP target.',
+    points: ['MIME and charset decoding', 'Duplicate detection', 'Retention window, manual wipe', 'deadletterctl CLI'],
+  },
+  {
+    id: 'webhooks', label: 'Webhooks', path: '/webhooks', img: webhooks,
+    alt: 'Webhook inbox showing a captured PUT request with pretty-printed JSON body',
+    title: 'A catch-all for webhooks',
+    text: 'Any verb, any path under /webhooks/*. Body, headers, query and source IP are stored. Set a secret and Standard Webhooks signatures are verified on arrival.',
+    points: ['Pretty-printed JSON', 'Configurable response', 'Replay to an upstream', 'Optional forward on receive'],
+  },
+  {
+    id: 'kafka', label: 'Kafka', path: '/kafka', img: kafka,
+    alt: 'Kafka overview with brokers, topics ranked by message count and live activity',
+    title: 'A Kafka browser without the JVM',
+    text: 'Brokers, topics, partitions and consumer-group lag. Browse or tail messages, produce with headers, reset offsets, and decode Confluent wire format through the Schema Registry.',
+    points: ['Live tail over SSE', 'AVRO, JSON, Protobuf decoding', 'SASL PLAIN / SCRAM, TLS', 'Create and delete topics'],
+  },
+  {
+    id: 'redis', label: 'Redis', path: '/redis', img: redis,
+    alt: 'Redis overview with server info, active pub/sub channels and key count',
+    title: 'Redis pub/sub and keys, live',
+    text: 'Subscribe to channels or patterns and watch messages stream in. Scan keys, publish test payloads and read server info from the same place.',
+    points: ['Channel list with subscriber counts', 'Pattern subscriptions', 'SCAN by pattern', 'Server info and databases'],
+  },
+];
+---
+<section id="surfaces" class="py-16 sm:py-24 border-t line">
+  <div class="wrap">
+    <p class="kicker mb-4">Four surfaces, one binary</p>
+    <h2 class="text-[28px] sm:text-[40px] leading-[1.05] tracking-[-0.03em] font-semibold max-w-3xl">
+      The tools you run alongside your app, folded into one.
+    </h2>
+
+    <div class="surf mt-10">
+      {surfaces.map((s, i) => (
+        <input type="radio" name="surf" id={`surf-${s.id}`} checked={i === 0} />
+      ))}
+
+      <div class="surf-tabs" role="tablist" aria-label="Surfaces">
+        {surfaces.map((s) => (
+          <label for={`surf-${s.id}`} class="surf-tab">
+            <span>{s.label}</span>
+            <code class="mono">{s.path}</code>
+          </label>
+        ))}
+      </div>
+
+      {surfaces.map((s) => (
+        <div class={`surf-panel surf-panel-${s.id}`}>
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="lg:col-span-4">
+              <h3 class="text-[20px] sm:text-[22px] font-semibold tracking-tight">{s.title}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed" style="color:var(--muted)">{s.text}</p>
+              <ul class="mt-5 space-y-2 text-[14px]" style="color:var(--muted)">
+                {s.points.map((p) => (
+                  <li class="flex gap-2.5"><span aria-hidden="true" style="color:var(--accent)">–</span>{p}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="lg:col-span-8 frame">
+              <Image src={s.img} alt={s.alt} widths={[720, 1080, 1440]} sizes="(max-width: 1120px) 100vw, 700px" format="webp" quality={82} loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .surf input[type="radio"] { display: none; }
+  .surf-tabs {
+    display: flex;
+    gap: 2px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+    overflow-x: auto;
+  }
+  .surf-tab {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 14px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    transition: color 0.15s ease;
+  }
+  .surf-tab:hover { color: var(--fg); }
+  .surf-tab code { font-size: 11.5px; color: var(--subtle); }
+  .surf-panel { display: none; }
+
+  #surf-emails:checked   ~ .surf-tabs label[for="surf-emails"],
+  #surf-webhooks:checked ~ .surf-tabs label[for="surf-webhooks"],
+  #surf-kafka:checked    ~ .surf-tabs label[for="surf-kafka"],
+  #surf-redis:checked    ~ .surf-tabs label[for="surf-redis"] {
+    color: var(--fg);
+    border-bottom-color: var(--accent);
+  }
+  #surf-emails:checked   ~ .surf-panel-emails,
+  #surf-webhooks:checked ~ .surf-panel-webhooks,
+  #surf-kafka:checked    ~ .surf-panel-kafka,
+  #surf-redis:checked    ~ .surf-panel-redis { display: block; }
+
+  @media (max-width: 640px) {
+    .surf-tab code { display: none; }
+  }
+</style>

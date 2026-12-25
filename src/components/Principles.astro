@@ -1,0 +1,31 @@
+---
+const items = [
+  { t: 'Local-first', d: 'The filesystem is the source of truth. Raw .eml and JSON on disk, index rebuilt on boot. No account, no SaaS.' },
+  { t: 'Safe by default', d: 'Replay and forwarding are off until you turn them on in Settings. Nothing is sent anywhere by accident.' },
+  { t: 'One static binary', d: 'Go backend with the Next.js UI embedded. No JVM, no Node at runtime, no Ruby. Distroless Docker image too.' },
+  { t: 'No telemetry', d: 'No analytics, no phone-home. The only outbound call it makes on its own is the update check you trigger.' },
+  { t: 'Honest API', d: 'Every view is a plain JSON endpoint plus one SSE feed at /events. curl works, deadletterctl wraps it.' },
+  { t: 'Open source', d: 'MIT licensed. Issues and pull requests on GitHub. Releases on every feat or fix commit.' },
+];
+---
+<section id="why" class="py-16 sm:py-24 border-t line">
+  <div class="wrap">
+    <p class="kicker mb-4">Principles</p>
+    <h2 class="text-[28px] sm:text-[40px] leading-[1.05] tracking-[-0.03em] font-semibold max-w-3xl">
+      Small, local and loud about what it sees.
+    </h2>
+    <dl class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-9">
+      {items.map((it) => (
+        <div class="border-t line pt-4">
+          <dt class="text-[15px] font-semibold">{it.t}</dt>
+          <dd class="mt-2 text-[14px] leading-relaxed" style="color:var(--muted)">{it.d}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-12 text-[14px] leading-relaxed max-w-3xl" style="color:var(--subtle)">
+      Replaces, for local development: Mailpit, MailHog and MailCatcher for email; webhook.site and Smee for webhooks;
+      Kafka UI, AKHQ and Redpanda Console for Kafka; RedisInsight and Redis Commander for Redis.
+      Not a production MTA, not a Kafka cluster, not an archive.
+    </p>
+  </div>
+</section>

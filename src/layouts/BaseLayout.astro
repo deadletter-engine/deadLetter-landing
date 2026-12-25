@@ -215,12 +215,11 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
-    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -238,12 +237,11 @@ const jsonLd = {
     <link rel="apple-touch-icon" sizes="180x180" href={withBase('apple-touch-icon.png')} />
     <link rel="mask-icon" href={withBase('favicon.svg')} color="#ef4444" />
     <link rel="manifest" href={withBase('site.webmanifest')} />
-    <meta name="msapplication-TileColor" content="#0b0a09" />
+    <meta name="msapplication-TileColor" content="#0a0a0a" />
     <meta name="msapplication-TileImage" content={withBase('mstile-150x150.png')} />
 
-    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0a09" media="(prefers-color-scheme: dark)" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="dark" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="deadLetter" />
@@ -293,34 +291,5 @@ const jsonLd = {
   </head>
   <body>
     <slot />
-    <script is:inline>
-      (() => {
-        if (typeof window === 'undefined') return;
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduce || !('IntersectionObserver' in window)) {
-          document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
-          return;
-        }
-        const els = document.querySelectorAll('.reveal');
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-in');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
-        );
-        els.forEach((el) => io.observe(el));
-        // Safety net: whatever has not scrolled into view after a moment is
-        // shown anyway, so crawlers, print and tall viewports never see gaps.
-        setTimeout(() => {
-          els.forEach((el) => el.classList.add('is-in'));
-          io.disconnect();
-        }, 2000);
-      })();
-    </script>
   </body>
 </html>

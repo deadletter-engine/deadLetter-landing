@@ -1,0 +1,62 @@
+---
+import { BREW_TAP, REPO, DOCKER_HUB, RELEASES } from '../lib/site';
+---
+<section id="install" class="py-16 sm:py-24 border-t line">
+  <div class="wrap">
+    <p class="kicker mb-4">Install</p>
+    <h2 class="text-[28px] sm:text-[40px] leading-[1.05] tracking-[-0.03em] font-semibold max-w-3xl">
+      Pick one. First capture in under a minute.
+    </h2>
+
+    <div class="mt-10 grid lg:grid-cols-2 gap-4">
+      <div class="cmd">
+        <div class="cmd-head"><span>Homebrew · macOS / Linux</span><button type="button" class="copy" data-copy="i-brew" aria-label="Copy Homebrew commands">copy</button></div>
+<pre class="cmd-body" data-copy-source="i-brew"><span class="p">$</span> brew install {BREW_TAP}/deadletter
+<span class="p">$</span> brew services start deadletter
+<span class="c"># UI at http://localhost:8025 · SMTP on :1025</span>
+<span class="c"># menu bar app: deadletter-menu &amp;</span></pre>
+      </div>
+
+      <div class="cmd">
+        <div class="cmd-head"><span>Docker · any OS</span><button type="button" class="copy" data-copy="i-docker" aria-label="Copy Docker command">copy</button></div>
+<pre class="cmd-body" data-copy-source="i-docker"><span class="p">$</span> docker run -d --name deadletter \
+    -p 1025:1025 -p 8025:8025 \
+    -v "$PWD/data:/data" \
+    peixotomdb/deadletter:latest</pre>
+      </div>
+
+      <div class="cmd">
+        <div class="cmd-head"><span>curl · verifies the checksum</span><button type="button" class="copy" data-copy="i-curl" aria-label="Copy curl install">copy</button></div>
+<pre class="cmd-body" data-copy-source="i-curl"><span class="p">$</span> curl -fsSL https://deadletter.dev/install.sh | bash
+<span class="p">$</span> deadletter up --smtp :1025 --kafka :9092 --redis :6379</pre>
+      </div>
+
+      <div class="cmd">
+        <div class="cmd-head"><span>From source · Go 1.24, Node 20, pnpm 9</span><button type="button" class="copy" data-copy="i-src" aria-label="Copy source build">copy</button></div>
+<pre class="cmd-body" data-copy-source="i-src"><span class="p">$</span> git clone {REPO}.git &amp;&amp; cd DeadLetter
+<span class="p">$</span> make all   <span class="c"># builds the UI, embeds it, builds ./deadletter</span>
+<span class="p">$</span> ./deadletter up</pre>
+      </div>
+    </div>
+
+    <div class="mt-8 grid sm:grid-cols-3 gap-4 text-[14px]" style="color:var(--muted)">
+      <div class="border-t line pt-4">
+        <div class="font-semibold" style="color:var(--fg)">Then</div>
+        <p class="mt-1.5">Point your SMTP client at <span class="code">localhost:1025</span>, no auth, no TLS. Send webhooks to <span class="code">localhost:8025/webhooks/anything</span>.</p>
+      </div>
+      <div class="border-t line pt-4">
+        <div class="font-semibold" style="color:var(--fg)">Kafka and Redis</div>
+        <p class="mt-1.5">Pass <span class="code">--kafka</span> and <span class="code">--redis</span>, or set brokers, SASL, TLS and the Schema Registry in Settings. The full stack is in <span class="code">docker compose up</span>.</p>
+      </div>
+      <div class="border-t line pt-4">
+        <div class="font-semibold" style="color:var(--fg)">Updates</div>
+        <p class="mt-1.5"><span class="code">deadletter update</span> swaps the binary in place after verifying the checksum. Homebrew users: <span class="code">brew upgrade deadletter</span>.</p>
+      </div>
+    </div>
+
+    <p class="mt-8 text-[13px]" style="color:var(--subtle)">
+      Binaries for darwin and linux, amd64 and arm64: <a href={RELEASES} class="link underline underline-offset-4" rel="noopener noreferrer" target="_blank">releases and checksums</a>.
+      Image: <a href={DOCKER_HUB} class="link underline underline-offset-4" rel="noopener noreferrer" target="_blank">peixotomdb/deadletter</a>.
+    </p>
+  </div>
+</section>
