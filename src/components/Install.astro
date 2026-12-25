@@ -1,5 +1,5 @@
 ---
-import { BREW_TAP, REPO, DOCKER_HUB, RELEASES, INSTALL_SH, INSTALL_SH_SOURCE } from '../lib/site';
+import { BREW_TAP, REPO, DOCKER_HUB, RELEASES, INSTALL_SH } from '../lib/site';
 ---
 <section id="install" class="py-16 sm:py-24 border-t line">
   <div class="wrap">
@@ -27,7 +27,7 @@ import { BREW_TAP, REPO, DOCKER_HUB, RELEASES, INSTALL_SH, INSTALL_SH_SOURCE } f
       </div>
 
       <div class="cmd">
-        <div class="cmd-head"><span>curl · verifies the checksum · <a href={INSTALL_SH_SOURCE} class="link underline underline-offset-2" rel="noopener noreferrer" target="_blank">read the script first</a></span><button type="button" class="copy" data-copy="i-curl" aria-label="Copy curl install">copy</button></div>
+        <div class="cmd-head"><span>curl · verifies the checksum · <a href={INSTALL_SH} class="link underline underline-offset-2" rel="noopener noreferrer" target="_blank">read the script first</a></span><button type="button" class="copy" data-copy="i-curl" aria-label="Copy curl install">copy</button></div>
 <pre class="cmd-body" data-copy-source="i-curl"><span class="p">$</span> curl -fsSL {INSTALL_SH} | bash
 <span class="p">$</span> deadletter up --smtp :1025 --kafka :9092 --redis :6379</pre>
       </div>
