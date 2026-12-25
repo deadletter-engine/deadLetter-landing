@@ -3,23 +3,23 @@
 > deadletter is a local-first message observability tool for developers. It captures SMTP email, Kafka topics, Redis keys and pub/sub, and outbound webhooks into a single UI on `localhost:8025`, so test messages never reach real users. One Go binary, one Docker container, one Homebrew formula.
 
 Website: https://deadletter.peixotomdb.com
-Source: https://github.com/deadletter-engine/deadletter
+Source: https://github.com/peixotomdb/DeadLetter
 Docker: https://hub.docker.com/r/peixotomdb/deadletter
-Version: 1.2.0
+Version: 3.9.0
 Category: Developer tool · Message observability · Local dev infrastructure
 Status: Free for personal and commercial development use
 
 ## What it does
 
-- **SMTP capture on :1025** — accepts mail from any dev app, persists the raw `.eml`, extracts headers and MIME parts, rebuilds the index on boot. No TLS, no auth, no outbound delivery.
-- **HTML sandbox** — renders sanitized HTML previews; raw source stays on disk.
-- **Kafka observability** — brokers, topics, partitions, consumer groups, offsets. Tail partitions, reset groups, decode Confluent wire format via Schema Registry (Avro).
-- **Redis tools** — pub/sub live over SSE, channel subscriptions, key discovery, server info, DB usage.
-- **Webhook debugger** — inbound capture + outbound fan-out with HMAC signing, retries, delivery logs.
-- **Live SSE stream** — UI mirrors backend events in real time.
-- **Replay, opt-in** — re-send a captured email to a real SMTP target only when explicitly enabled.
-- **Retention** — configurable time window; disk usage stays bounded.
-- **deadletterctl** — bundled CLI for list, show, replay, export.
+- **SMTP capture on :1025**: accepts mail from any dev app, persists the raw `.eml`, extracts headers and MIME parts, rebuilds the index on boot. No TLS, no auth, no outbound delivery.
+- **HTML sandbox**: renders sanitized HTML previews; raw source stays on disk.
+- **Kafka observability**: brokers, topics, partitions, consumer groups, offsets. Tail partitions, reset groups, decode Confluent wire format via Schema Registry (Avro).
+- **Redis tools**: pub/sub live over SSE, channel subscriptions, key discovery, server info, DB usage.
+- **Webhook debugger**: inbound capture + outbound fan-out with HMAC signing, retries, delivery logs.
+- **Live SSE stream**: UI mirrors backend events in real time.
+- **Replay, opt-in**: re-send a captured email to a real SMTP target only when explicitly enabled.
+- **Retention**: configurable time window; disk usage stays bounded.
+- **deadletterctl**: bundled CLI for list, show, replay, export.
 
 ## How to run it
 
@@ -39,7 +39,7 @@ Three equivalent paths:
    ```
 3. **From source**
    ```
-   git clone https://github.com/deadletter-engine/deadletter.git
+   git clone https://github.com/peixotomdb/DeadLetter.git
    cd deadletter-ui && pnpm install && pnpm build
    cd .. && go build -o deadletter ./cmd/deadletter
    ./deadletter
@@ -49,19 +49,19 @@ After start: UI at `http://localhost:8025`, SMTP sink at `localhost:1025`.
 
 ## Default ports
 
-- `:1025` — SMTP sink (point your app here)
-- `:8025` — HTTP API, SSE stream, static UI
-- `:9092` — Kafka (full-stack compose only)
-- `:8081` — Schema Registry (optional)
-- `:6379` — Redis (full-stack compose only)
+- `:1025`: SMTP sink (point your app here)
+- `:8025`: HTTP API, SSE stream, static UI
+- `:9092`: Kafka (full-stack compose only)
+- `:8081`: Schema Registry (optional)
+- `:6379`: Redis (full-stack compose only)
 
 ## Key environment variables
 
-- `KAFKA_BROKERS` — comma-separated list, SASL supported
-- `SCHEMA_REGISTRY_URL` — enables Avro decoding
-- `REDIS_ADDR` — single node, `user:pass@host` accepted
-- `REPLAY_ENABLED` — default `false`; opt-in SMTP re-send
-- `RETENTION` — default `24h`; Go duration string
+- `KAFKA_BROKERS`: comma-separated list, SASL supported
+- `SCHEMA_REGISTRY_URL`: enables Avro decoding
+- `REDIS_ADDR`: single node, `user:pass@host` accepted
+- Replay is enabled in the UI Settings or in `deadletter-config.json`, never by env var
+- `RETENTION`: default `24h`; Go duration string
 
 ## How it compares
 

@@ -1,11 +1,12 @@
 ---
+import { VERSION, REPO } from '../lib/site';
 ---
 <header class="sticky top-0 z-50 glass border-b line nav-root">
   <div class="container-x flex h-14 items-center justify-between gap-3">
     <a href="#top" class="flex items-center gap-2 font-mono text-sm tracking-tight shrink-0">
       <span aria-hidden="true" class="text-lg leading-none">&#128238;</span>
-      <span class="font-semibold">deadLetter</span>
-      <span class="text-[10px] px-1.5 py-0.5 rounded border line hidden sm:inline" style="color:var(--muted)">v1.2.0</span>
+      <span class="font-semibold">deadletter</span>
+      <span class="text-[10px] px-1.5 py-0.5 rounded border line hidden sm:inline" style="color:var(--muted)">{VERSION}</span>
     </a>
     <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-[13px]" style="color:var(--muted)">
       <a href="#ui" class="nav-link">UI</a>
@@ -17,7 +18,7 @@
     </nav>
     <div class="flex items-center gap-2">
       <a
-        href="https://github.com/deadletter-engine/deadletter"
+        href={REPO}
         rel="noopener noreferrer"
         target="_blank"
         class="inline-flex items-center gap-2 h-9 px-3 rounded-lg text-[12px] font-mono bg-[color:var(--fg)] text-[color:var(--bg)] hover:opacity-90 transition-opacity"

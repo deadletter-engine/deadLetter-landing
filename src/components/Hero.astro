@@ -1,26 +1,27 @@
 ---
+import { VERSION } from '../lib/site';
 ---
 <section id="top" class="relative pt-20 pb-24 sm:pt-28 sm:pb-32">
   <div class="container-x grid lg:grid-cols-12 gap-12 items-start">
     <div class="lg:col-span-7">
-      <div class="eyebrow mb-6">
+      <div class="eyebrow mb-6 reveal">
         <span class="live-dot" aria-hidden="true"></span>
         Local-first message observability
       </div>
 
-      <h1 class="text-[42px] sm:text-6xl lg:text-[78px] leading-[0.98] tracking-[-0.035em] font-semibold">
+      <h1 class="reveal reveal-1 text-[42px] sm:text-6xl lg:text-[78px] leading-[0.98] tracking-[-0.035em] font-semibold">
         Where messages
         <br />
         go to <span style="color:var(--accent)">rest</span>.
       </h1>
 
-      <p class="mt-7 max-w-2xl text-[17px] sm:text-lg leading-relaxed" style="color:var(--muted)">
-        A local-first cockpit for SMTP, Kafka, Redis, and webhooks —
+      <p class="reveal reveal-2 mt-7 max-w-2xl text-[17px] sm:text-lg leading-relaxed" style="color:var(--muted)">
+        A local-first inbox for SMTP, Kafka, Redis and webhooks,
         so your next test email lands in a UI, not a customer inbox.
         <span style="color:var(--fg)">One binary. One port. Zero accidental deliveries.</span>
       </p>
 
-      <div class="mt-8 flex flex-wrap items-center gap-3">
+      <div class="reveal reveal-3 mt-8 flex flex-wrap items-center gap-3">
         <a
           href="#ui"
           class="inline-flex items-center gap-2 h-11 px-5 rounded-xl text-sm font-medium bg-[color:var(--fg)] text-[color:var(--bg)] hover:opacity-90 transition-opacity"
@@ -36,7 +37,7 @@
         </a>
       </div>
 
-      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl">
+      <div class="reveal reveal-4 mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl">
         <div class="hero-stat">
           <div class="hero-stat-v">30<span class="hero-stat-unit">s</span></div>
           <div class="hero-stat-k">to first capture</div>
@@ -56,7 +57,7 @@
       </div>
     </div>
 
-    <div class="lg:col-span-5">
+    <div class="lg:col-span-5 reveal reveal-2">
       <div class="hero-preview" role="group" aria-label="UI preview">
         <div class="hp-chrome">
           <span class="term-dot" style="background:#ef4444"></span>
@@ -74,7 +75,7 @@
         <div class="hp-body">
           <span class="hp-pill">
             <span class="live-dot" aria-hidden="true"></span>
-            LIVE · 6693 CAPTURED
+            LIVE · 135 CAPTURED
           </span>
 
           <p class="hp-title" aria-hidden="true">
@@ -87,7 +88,7 @@
                 <span class="hp-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.6"/><path d="m3 7 9 7 9-7" stroke="currentColor" stroke-width="1.6"/></svg></span>
                 <div>
                   <div class="hp-name">Email</div>
-                  <div class="hp-v">6693 <span class="hp-k">captured</span></div>
+                  <div class="hp-v">135 <span class="hp-k">captured</span></div>
                 </div>
               </div>
               <div class="hp-status ok"><span></span>listening :1025</div>
@@ -98,10 +99,10 @@
                 <span class="hp-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="18" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="12" r="2" stroke="currentColor" stroke-width="1.6"/><path d="m8 7 8 4M8 17l8-4" stroke="currentColor" stroke-width="1.6"/></svg></span>
                 <div>
                   <div class="hp-name">Kafka</div>
-                  <div class="hp-v">:9092 <span class="hp-k">broker</span></div>
+                  <div class="hp-v">6 <span class="hp-k">topics</span></div>
                 </div>
               </div>
-              <div class="hp-status warn"><span></span>offline</div>
+              <div class="hp-status ok"><span></span>connected</div>
             </article>
 
             <article class="hp-card">
@@ -109,7 +110,7 @@
                 <span class="hp-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="8" ry="3" stroke="currentColor" stroke-width="1.6"/><path d="M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" stroke="currentColor" stroke-width="1.6"/></svg></span>
                 <div>
                   <div class="hp-name">Redis</div>
-                  <div class="hp-v">8.6.2 <span class="hp-k">version</span></div>
+                  <div class="hp-v">9 <span class="hp-k">keys</span></div>
                 </div>
               </div>
               <div class="hp-status ok"><span></span>connected</div>
@@ -119,8 +120,8 @@
               <div class="hp-card-head">
                 <span class="hp-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></svg></span>
                 <div>
-                  <div class="hp-name">Webhooks <span class="hp-new">NEW</span></div>
-                  <div class="hp-v">/webhooks/*</div>
+                  <div class="hp-name">Webhooks</div>
+                  <div class="hp-v">5 <span class="hp-k">captured</span></div>
                 </div>
               </div>
               <div class="hp-status ok"><span></span>listening</div>
@@ -130,7 +131,7 @@
 
         <div class="hp-foot">
           <span class="live-dot" aria-hidden="true"></span>
-          <span>deadLetter v1.2.0 · replay-ready · zero deliveries</span>
+          <span>deadletter {VERSION} · replay off · zero deliveries</span>
         </div>
       </div>
 
@@ -138,7 +139,7 @@
         <span class="tag accent">SMTP :1025</span>
         <span class="tag">HTTP :8025</span>
         <span class="tag">SSE live</span>
-        <span class="tag new">Webhooks</span>
+        <span class="tag">Webhooks</span>
       </div>
     </div>
   </div>

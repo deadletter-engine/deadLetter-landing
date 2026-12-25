@@ -1,4 +1,5 @@
 ---
+import { VERSION, REPO, BREW_TAP } from '../lib/site';
 ---
 <section id="quickstart" class="py-24 sm:py-32">
   <div class="container-x">
@@ -9,21 +10,21 @@
         <span style="color:var(--accent)">Ship in a minute.</span>
       </h2>
       <p class="mt-5 text-[16px] leading-relaxed" style="color:var(--muted)">
-        Two commands on macOS, one-liner on Docker, full Kafka + Redis stack
-        when you need it. Copy, paste, done.
+        Two commands with Homebrew, a one-liner with Docker, Kafka and Redis
+        when you need them. Copy, paste, done.
       </p>
     </div>
 
     <!-- prerequisites strip -->
-    <div class="qs-prereq mb-6">
+    <div class="qs-prereq mb-6 reveal">
       <span class="qs-prereq-label">prerequisites</span>
-      <span class="qs-prereq-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Docker 20+</span>
+      <span class="qs-prereq-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> macOS or Linux (or Docker anywhere)</span>
       <span class="qs-prereq-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> port <code>1025</code> free</span>
       <span class="qs-prereq-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> port <code>8025</code> free</span>
       <span class="qs-prereq-item qs-opt"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/></svg> Kafka / Redis (optional)</span>
     </div>
 
-    <div class="tabs card p-0 qs-card">
+    <div class="tabs card p-0 qs-card reveal">
       <input type="radio" name="qs" id="tab-brew" checked />
       <input type="radio" name="qs" id="tab-hub" />
       <input type="radio" name="qs" id="tab-stack" />
@@ -58,8 +59,8 @@
     -v "$PWD/data:/data" \
     peixotomdb/deadletter:latest
 
-<span class="term-dim"># UI &amp; API  → http://localhost:8025</span>
-<span class="term-dim"># SMTP sink → localhost:1025</span>
+<span class="term-dim"># UI and API: http://localhost:8025</span>
+<span class="term-dim"># SMTP sink:  localhost:1025</span>
 </pre>
         <div class="qs-verify">
           <div class="qs-verify-head">
@@ -67,7 +68,7 @@
             <span>Verify it's alive</span>
           </div>
 <pre class="qs-verify-body"><span class="term-prompt">$</span> curl -s localhost:8025/health
-<span class="term-ok">&#123;"status":"ok","version":"3.6.0","smtp":"1025","uptime":"3s"&#125;</span></pre>
+<span class="term-ok">&#123;"version":"{VERSION}","uptime_seconds":3,"smtp":&#123;"addr":":1025","status":"listening"&#125;,…&#125;</span></pre>
         </div>
       </div>
 
@@ -102,11 +103,11 @@
             <span>default</span>
             <span>notes</span>
           </div>
-          <div class="qs-envrow"><code>KAFKA_BROKERS</code><code>—</code><span>comma-sep list · SASL supported</span></div>
-          <div class="qs-envrow"><code>SCHEMA_REGISTRY_URL</code><code>—</code><span>optional · enables Avro decoding</span></div>
-          <div class="qs-envrow"><code>REDIS_ADDR</code><code>—</code><span>single node · <code>user:pass@host</code> ok</span></div>
-          <div class="qs-envrow"><code>REPLAY_ENABLED</code><code>false</code><span>opt-in SMTP re-send</span></div>
-          <div class="qs-envrow"><code>RETENTION</code><code>24h</code><span>Go duration string</span></div>
+          <div class="qs-envrow"><code>KAFKA_BROKERS</code><code>unset</code><span>comma-separated list · SASL and TLS in Settings</span></div>
+          <div class="qs-envrow"><code>SCHEMA_REGISTRY_URL</code><code>unset</code><span>optional · enables Avro / wire-format decoding</span></div>
+          <div class="qs-envrow"><code>REDIS_ADDR</code><code>unset</code><span>host:port · <code>REDIS_PASSWORD</code> if needed</span></div>
+          <div class="qs-envrow"><code>DEADLETTER_UI_DIR</code><code>embedded</code><span>serve the UI from a directory instead</span></div>
+          <div class="qs-envrow"><code>deadletter-config.json</code><code>auto</code><span>replay · retention · webhooks · written by the UI</span></div>
         </div>
       </div>
 
@@ -116,18 +117,19 @@
           <span class="term-dot" style="background:#ef4444"></span>
           <span class="term-dot" style="background:#eab308"></span>
           <span class="term-dot" style="background:#22c55e"></span>
-          <span class="ml-3 font-mono text-[11px]" style="color:var(--muted)">macOS · two commands · UI baked in</span>
+          <span class="ml-3 font-mono text-[11px]" style="color:var(--muted)">macOS / Linux · two commands · UI baked in</span>
           <button type="button" class="qs-copy" data-copy="brew-cmd" aria-label="Copy brew install">
             <svg class="qs-copy-i" width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.6"/></svg>
             <svg class="qs-copy-ok" width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="qs-copy-t">copy</span>
           </button>
         </div>
-<pre class="term-body text-[13.5px]" data-copy-source="brew-cmd"><span class="term-prompt">$</span> brew install deadletter-engine/deadletter/deadletter
+<pre class="term-body text-[13.5px]" data-copy-source="brew-cmd"><span class="term-prompt">$</span> brew install {BREW_TAP}/deadletter
 <span class="term-prompt">$</span> brew services start deadletter
 
-<span class="term-dim"># done — UI at http://localhost:8025 · SMTP on :1025</span>
-<span class="term-dim"># relaunches on login · upgrade: deadletter update</span>
+<span class="term-dim"># done: UI at http://localhost:8025 · SMTP on :1025</span>
+<span class="term-dim"># menu bar app: deadletter-menu &amp;</span>
+<span class="term-dim"># upgrade: brew upgrade deadletter, or deadletter update</span>
 </pre>
       </div>
 
@@ -137,48 +139,49 @@
           <span class="term-dot" style="background:#ef4444"></span>
           <span class="term-dot" style="background:#eab308"></span>
           <span class="term-dot" style="background:#22c55e"></span>
-          <span class="ml-3 font-mono text-[11px]" style="color:var(--muted)">go 1.22 · pnpm 9 · make</span>
+          <span class="ml-3 font-mono text-[11px]" style="color:var(--muted)">go 1.24 · node 20 · pnpm 9 · make</span>
           <button type="button" class="qs-copy" data-copy="source-cmd" aria-label="Copy source build">
             <svg class="qs-copy-i" width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.6"/></svg>
             <svg class="qs-copy-ok" width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="qs-copy-t">copy</span>
           </button>
         </div>
-<pre class="term-body text-[13.5px]" data-copy-source="source-cmd"><span class="term-prompt">$</span> git clone https://github.com/deadletter-engine/deadletter.git
-<span class="term-prompt">$</span> cd deadletter-ui &amp;&amp; pnpm install &amp;&amp; pnpm build
-<span class="term-prompt">$</span> cd .. &amp;&amp; go build -o deadletter ./cmd/deadletter
-<span class="term-prompt">$</span> ./deadletter
+<pre class="term-body text-[13.5px]" data-copy-source="source-cmd"><span class="term-prompt">$</span> git clone https://github.com/peixotomdb/DeadLetter.git &amp;&amp; cd DeadLetter
+<span class="term-prompt">$</span> make all          <span class="term-dim"># builds the UI, embeds it, builds ./deadletter</span>
+<span class="term-prompt">$</span> ./deadletter up
 
-<span class="term-dim"># or live UI + backend dev</span>
-<span class="term-prompt">$</span> make dev
+<span class="term-dim"># backend only, no UI bundle</span>
+<span class="term-prompt">$</span> make build
+<span class="term-dim"># UI dev server on :3000 against the API on :8025</span>
+<span class="term-prompt">$</span> cd deadletter-ui &amp;&amp; pnpm dev
 </pre>
       </div>
     </div>
 
     <!-- next steps -->
-    <div class="qs-next mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="qs-next mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 reveal">
       <a class="qs-next-card" href="#ui">
         <div class="qs-next-num">01</div>
         <div class="qs-next-title">Open the UI</div>
-        <div class="qs-next-sub"><code>localhost:8025</code> — dashboard, inbox, live feed</div>
+        <div class="qs-next-sub"><code>localhost:8025</code>: dashboard, inbox, live feed</div>
         <span class="qs-next-arrow">→</span>
       </a>
       <a class="qs-next-card" href="#api">
         <div class="qs-next-num">02</div>
         <div class="qs-next-title">Point your app</div>
-        <div class="qs-next-sub">SMTP host <code>localhost:1025</code> — no auth, no TLS</div>
+        <div class="qs-next-sub">SMTP host <code>localhost:1025</code>, no auth, no TLS</div>
         <span class="qs-next-arrow">→</span>
       </a>
       <a class="qs-next-card" href="#safety">
         <div class="qs-next-num">03</div>
-        <div class="qs-next-title">Wire webhooks</div>
-        <div class="qs-next-sub">Fan out events with signed, retried HTTP calls</div>
+        <div class="qs-next-title">Catch a webhook</div>
+        <div class="qs-next-sub">Send anything to <code>localhost:8025/webhooks/test</code></div>
         <span class="qs-next-arrow">→</span>
       </a>
     </div>
 
     <!-- troubleshooting -->
-    <details class="qs-trouble mt-6">
+    <details class="qs-trouble mt-6 reveal">
       <summary>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <span>Something broke?</span>
@@ -195,7 +198,7 @@
         </div>
         <div class="qs-trouble-row">
           <code>No events in UI</code>
-          <span>Check <code>curl localhost:8025/events/stream</code> returns. If yes, your app is silent — verify SMTP host, not firewall.</span>
+          <span>Check that <code>curl -N localhost:8025/events</code> stays open. If it does, your app is silent: verify the SMTP host and port it uses, not the firewall.</span>
         </div>
       </div>
     </details>

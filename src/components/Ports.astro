@@ -8,42 +8,42 @@
           <div class="eyebrow mb-2"><span class="numeral">06 / ports</span></div>
           <h3 class="text-xl font-semibold tracking-tight">Default ports</h3>
         </div>
-        <span class="tag">overridable via env</span>
+        <span class="tag">override with flags</span>
       </header>
       <ul class="divide-y line font-mono text-[13px]">
         <li class="flex items-center gap-4 px-6 py-4">
           <span class="tag accent shrink-0">:1025</span>
           <div class="flex-1">
             <div style="color:var(--fg)">SMTP sink</div>
-            <div class="text-[11px]" style="color:var(--muted)">point your app here</div>
+            <div class="text-[11px]" style="color:var(--muted)">point your app here · <code>--smtp</code></div>
           </div>
         </li>
         <li class="flex items-center gap-4 px-6 py-4">
           <span class="tag shrink-0">:8025</span>
           <div class="flex-1">
-            <div style="color:var(--fg)">HTTP API + UI</div>
-            <div class="text-[11px]" style="color:var(--muted)">JSON endpoints, SSE, static UI</div>
+            <div style="color:var(--fg)">HTTP API + UI + webhooks</div>
+            <div class="text-[11px]" style="color:var(--muted)">JSON endpoints, SSE, static UI, <code>/webhooks/*</code> · <code>--http</code></div>
           </div>
         </li>
         <li class="flex items-center gap-4 px-6 py-4">
           <span class="tag shrink-0">:9092</span>
           <div class="flex-1">
-            <div style="color:var(--fg)">Kafka (compose)</div>
-            <div class="text-[11px]" style="color:var(--muted)">optional — only in full stack</div>
+            <div style="color:var(--fg)">Kafka</div>
+            <div class="text-[11px]" style="color:var(--muted)">outbound, deadletter is a client · <code>--kafka</code></div>
           </div>
         </li>
         <li class="flex items-center gap-4 px-6 py-4">
           <span class="tag shrink-0">:8081</span>
           <div class="flex-1">
             <div style="color:var(--fg)">Schema Registry</div>
-            <div class="text-[11px]" style="color:var(--muted)">optional — only in full stack</div>
+            <div class="text-[11px]" style="color:var(--muted)">outbound, optional · <code>SCHEMA_REGISTRY_URL</code></div>
           </div>
         </li>
         <li class="flex items-center gap-4 px-6 py-4">
           <span class="tag shrink-0">:6379</span>
           <div class="flex-1">
-            <div style="color:var(--fg)">Redis (compose)</div>
-            <div class="text-[11px]" style="color:var(--muted)">optional — only in full stack</div>
+            <div style="color:var(--fg)">Redis</div>
+            <div class="text-[11px]" style="color:var(--muted)">outbound, deadletter is a client · <code>--redis</code></div>
           </div>
         </li>
       </ul>
@@ -57,27 +57,27 @@
       <ul class="divide-y line font-mono text-[13px]">
         <li class="flex items-center gap-4 px-6 py-4">
           <code class="shrink-0 tag">/</code>
-          <div class="flex-1"><div style="color:var(--fg)">Dashboard</div><div class="text-[11px]" style="color:var(--muted)">counts, live feed, recent captures</div></div>
+          <div class="flex-1"><div style="color:var(--fg)">Dashboard</div><div class="text-[11px]" style="color:var(--muted)">live counters for all four surfaces</div></div>
         </li>
         <li class="flex items-center gap-4 px-6 py-4">
-          <code class="shrink-0 tag">/inbox</code>
-          <div class="flex-1"><div style="color:var(--fg)">Inbox</div><div class="text-[11px]" style="color:var(--muted)">searchable list · raw · rendered · MIME</div></div>
+          <code class="shrink-0 tag">/emails</code>
+          <div class="flex-1"><div style="color:var(--fg)">Inbox</div><div class="text-[11px]" style="color:var(--muted)">search · rendered + raw · replay · export .eml / .json</div></div>
         </li>
         <li class="flex items-center gap-4 px-6 py-4">
           <code class="shrink-0 tag">/kafka</code>
-          <div class="flex-1"><div style="color:var(--fg)">Kafka workspace</div><div class="text-[11px]" style="color:var(--muted)">brokers · topics · tail · consumer groups</div></div>
+          <div class="flex-1"><div style="color:var(--fg)">Kafka workspace</div><div class="text-[11px]" style="color:var(--muted)">brokers · topics · messages · consumer groups · schemas · live tail</div></div>
         </li>
         <li class="flex items-center gap-4 px-6 py-4">
           <code class="shrink-0 tag">/redis</code>
-          <div class="flex-1"><div style="color:var(--fg)">Redis workspace</div><div class="text-[11px]" style="color:var(--muted)">pub/sub · channels · keys · info</div></div>
+          <div class="flex-1"><div style="color:var(--fg)">Redis workspace</div><div class="text-[11px]" style="color:var(--muted)">server info · channels · pub/sub stream · key browser</div></div>
         </li>
         <li class="flex items-center gap-4 px-6 py-4">
           <code class="shrink-0 tag accent">/webhooks</code>
-          <div class="flex-1"><div style="color:var(--fg)">Webhooks</div><div class="text-[11px]" style="color:var(--muted)">endpoints · signatures · delivery logs</div></div>
+          <div class="flex-1"><div style="color:var(--fg)">Webhooks</div><div class="text-[11px]" style="color:var(--muted)">requests · headers · body · signature · replay</div></div>
         </li>
         <li class="flex items-center gap-4 px-6 py-4">
-          <code class="shrink-0 tag">/settings</code>
-          <div class="flex-1"><div style="color:var(--fg)">Settings</div><div class="text-[11px]" style="color:var(--muted)">retention · replay · theme · sound</div></div>
+          <code class="shrink-0 tag">⌘K</code>
+          <div class="flex-1"><div style="color:var(--fg)">Command palette + Settings</div><div class="text-[11px]" style="color:var(--muted)">Kafka · Redis · replay · retention · webhooks · update check</div></div>
         </li>
       </ul>
     </div>

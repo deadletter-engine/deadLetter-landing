@@ -9,13 +9,13 @@
         One UI. <span style="color:var(--accent)">Many sources.</span>
       </h2>
       <p class="mt-5 text-[16px] leading-relaxed" style="color:var(--muted)">
-        A Go backend with a static Next.js UI baked in. Ingest SMTP, tail
-        Kafka, watch Redis — everything funnels through the same live SSE
-        bus, so the UI never lies about what the backend just saw.
+        A Go backend with a static Next.js UI baked in. Ingest SMTP and webhooks, tail
+        Kafka, watch Redis. Everything funnels through the same in-process event
+        bus and out over SSE, so the UI never lies about what the backend just saw.
       </p>
     </div>
 
-    <div class="card p-6 sm:p-10">
+    <div class="card p-6 sm:p-10 reveal">
       <!-- responsive flow diagram, CSS + SVG -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         <!-- Sources -->
@@ -27,7 +27,7 @@
             </span>
             <div>
               <div class="font-mono text-[13px]">your app</div>
-              <div class="font-mono text-[11px]" style="color:var(--muted)">SMTP → :1025</div>
+              <div class="font-mono text-[11px]" style="color:var(--muted)">SMTP to :1025 · HTTP to /webhooks/*</div>
             </div>
           </div>
           <div class="rounded-xl border line px-4 py-3 flex items-center gap-3">
@@ -57,7 +57,7 @@
                style="background:linear-gradient(180deg,color-mix(in oklab,var(--accent) 6%,var(--bg-elev)),var(--bg-elev))">
             <div class="flex items-center gap-2 mb-4">
               <span aria-hidden="true" class="text-lg leading-none">&#128238;</span>
-              <div class="font-semibold">deadLetter</div>
+              <div class="font-semibold">deadletter</div>
               <span class="tag accent ml-auto">Go</span>
             </div>
             <ul class="space-y-2 text-[13px] font-mono" style="color:var(--muted)">
@@ -66,11 +66,11 @@
               <li class="flex items-center gap-2"><span class="size-1.5 rounded-full" style="background:var(--accent)"></span> in-memory index (rebuild on boot)</li>
               <li class="flex items-center gap-2"><span class="size-1.5 rounded-full" style="background:var(--accent)"></span> kafka + redis clients</li>
               <li class="flex items-center gap-2"><span class="size-1.5 rounded-full" style="background:var(--accent)"></span> retention scheduler</li>
-              <li class="flex items-center gap-2"><span class="size-1.5 rounded-full" style="background:var(--accent)"></span> webhook dispatcher</li>
+              <li class="flex items-center gap-2"><span class="size-1.5 rounded-full" style="background:var(--accent)"></span> webhook store + forwarder</li>
               <li class="flex items-center gap-2"><span class="size-1.5 rounded-full" style="background:var(--accent)"></span> SSE event bus</li>
             </ul>
 
-            <!-- flowing connector lines — decorative -->
+            <!-- flowing connector lines, decorative -->
             <svg class="hidden lg:block absolute -left-10 top-12" width="44" height="220" viewBox="0 0 44 220" aria-hidden="true">
               <path class="flow" d="M0 30 H44" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
               <path class="flow" d="M0 110 H44" stroke="var(--accent)" stroke-width="1.5" fill="none"/>
@@ -111,7 +111,7 @@
             </span>
             <div>
               <div class="font-mono text-[13px]">webhooks</div>
-              <div class="font-mono text-[11px]" style="color:var(--muted)">signed · retried · logged</div>
+              <div class="font-mono text-[11px]" style="color:var(--muted)">captured · verified · replayed</div>
             </div>
           </div>
           <div class="rounded-xl border line px-4 py-3 flex items-center gap-3">
@@ -120,7 +120,7 @@
             </span>
             <div>
               <div class="font-mono text-[13px]">SSE stream</div>
-              <div class="font-mono text-[11px]" style="color:var(--muted)">/events/stream</div>
+              <div class="font-mono text-[11px]" style="color:var(--muted)">/events</div>
             </div>
           </div>
         </div>

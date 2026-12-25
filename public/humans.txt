@@ -1,7 +1,7 @@
 /* TEAM */
 Maintainer: Luís Peixoto (@peixotomdb)
 Site: https://deadletter.peixotomdb.com
-Source: https://github.com/deadletter-engine/deadletter
+Source: https://github.com/peixotomdb/DeadLetter
 Contact: via GitHub issues
 
 /* SITE */

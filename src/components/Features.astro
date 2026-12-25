@@ -12,7 +12,7 @@
           <span style="color:var(--accent)">in one cockpit.</span>
         </h2>
         <p class="mt-5 text-[16px] leading-relaxed" style="color:var(--muted)">
-          Watch SMTP, tail Kafka, poke at Redis, fire webhooks — from one
+          Watch SMTP, tail Kafka, poke at Redis, catch webhooks. One
           UI, one API, one binary. Built for the two places production
           doesn't want you: <span style="color:var(--fg)">your laptop</span> and <span style="color:var(--fg)">CI</span>.
         </p>
@@ -20,8 +20,8 @@
     </div>
 
     <!-- BENTO GRID -->
-    <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
-      <!-- SMTP capture — large -->
+    <div class="grid grid-cols-1 md:grid-cols-6 gap-4 reveal">
+      <!-- SMTP capture, large -->
       <article class="feat md:col-span-4 md:row-span-2">
         <div class="flex items-center justify-between mb-5">
           <div class="flex items-center gap-3">
@@ -37,7 +37,7 @@
         </div>
 
         <p class="text-[14.5px] leading-relaxed max-w-lg" style="color:var(--muted)">
-          Point your app at <code class="font-mono text-[13px]" style="color:var(--fg)">localhost:1025</code>. deadLetter accepts the
+          Point your app at <code class="font-mono text-[13px]" style="color:var(--fg)">localhost:1025</code>. deadletter accepts the
           message, persists the raw envelope, extracts headers and MIME
           parts, and rebuilds its index on boot so captures survive restarts.
         </p>
@@ -52,7 +52,7 @@
           <ul class="divide-y line text-[13px] font-mono">
             <li class="flex items-center gap-3 px-3 py-2.5">
               <span class="size-1.5 rounded-full" style="background:var(--accent)" aria-hidden="true"></span>
-              <span style="color:var(--fg)" class="truncate flex-1">Welcome to deadLetter</span>
+              <span style="color:var(--fg)" class="truncate flex-1">Welcome to deadletter</span>
               <span style="color:var(--subtle)" class="shrink-0">app@local</span>
               <span style="color:var(--subtle)" class="shrink-0 tabular-nums">19:23</span>
             </li>
@@ -98,17 +98,17 @@
             <div class="size-9 rounded-lg border line flex items-center justify-center feat-ico" style="background:color-mix(in oklab,var(--accent) 16%,transparent);color:var(--accent)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></svg>
             </div>
-            <h3 class="text-[15px] font-semibold">Webhooks</h3>
+            <h3 class="text-[15px] font-semibold">Webhook inbox</h3>
           </div>
-          <span class="tag new"></span>
+          <span class="tag accent">Core</span>
         </div>
         <p class="text-[13.5px] leading-relaxed" style="color:var(--muted)">
-          Fan out captured events to HTTP endpoints with retries, HMAC
-          signatures, and delivery logs.
+          Any verb, any path under <code class="font-mono text-[12.5px]" style="color:var(--fg)">/webhooks/*</code>. Body, headers,
+          signature check, replay to an upstream when you ask for it.
         </p>
         <div class="mt-4 font-mono text-[11px] flex items-center gap-2" style="color:var(--muted)">
           <span class="tag accent" style="font-size:10px">POST</span>
-          <code style="color:var(--fg)">/api/webhooks</code>
+          <code style="color:var(--fg)">/webhooks/stripe</code>
           <span class="wh-travel" aria-hidden="true"></span>
         </div>
       </article>
@@ -145,7 +145,7 @@
         </div>
         <p class="text-[13.5px] leading-relaxed" style="color:var(--muted)">
           Pub/Sub monitoring, live channel subscriptions over SSE, server
-          info, key discovery, and DB usage — all from the same UI.
+          info, key discovery and DB usage, all from the same UI.
         </p>
         <div class="mt-4 flex flex-wrap gap-1.5">
           <span class="tag">pub/sub</span>
@@ -192,8 +192,8 @@
           <h3 class="text-[15px] font-semibold">Live SSE</h3>
         </div>
         <p class="text-[13.5px] leading-relaxed" style="color:var(--muted)">
-          The UI streams backend events — email, replay, retention, Kafka,
-          webhooks — so what you see is what just happened.
+          The UI streams backend events (email, replay, retention, Kafka,
+          webhooks) so what you see is what just happened.
         </p>
       </article>
 
@@ -209,7 +209,7 @@
           List, show, replay, and export captured emails from a bundled
           CLI. Friendly to automation, CI, and muscle memory.
         </p>
-        <pre class="mt-4 font-mono text-[12px] px-3 py-2 rounded-lg border line" style="color:var(--muted);background:color-mix(in oklab,var(--bg) 70%,black)"><span style="color:var(--accent)">$</span> deadletterctl replay 01HZX… --to qa@internal</pre>
+        <pre class="mt-4 font-mono text-[12px] px-3 py-2 rounded-lg border line" style="color:var(--muted);background:color-mix(in oklab,var(--bg) 70%,black)"><span style="color:var(--accent)">$</span> deadletterctl export 165720-1798217840552602000 eml</pre>
       </article>
 
       <!-- Duplicate detection -->
@@ -221,7 +221,7 @@
           <h3 class="text-[15px] font-semibold">Duplicate detection</h3>
         </div>
         <p class="text-[13.5px] leading-relaxed" style="color:var(--muted)">
-          deadLetter flags likely repeats based on sender + subject within a
+          deadletter flags likely repeats based on sender + subject within a
           short window, so misbehaving workers stop hiding.
         </p>
       </article>
