@@ -1,5 +1,5 @@
 ---
-import { BREW_TAP, REPO, DOCKER_HUB, RELEASES } from '../lib/site';
+import { BREW_TAP, REPO, DOCKER_HUB, RELEASES, INSTALL_SH, INSTALL_SH_SOURCE } from '../lib/site';
 ---
 <section id="install" class="py-16 sm:py-24 border-t line">
   <div class="wrap">
@@ -20,14 +20,15 @@ import { BREW_TAP, REPO, DOCKER_HUB, RELEASES } from '../lib/site';
       <div class="cmd">
         <div class="cmd-head"><span>Docker · any OS</span><button type="button" class="copy" data-copy="i-docker" aria-label="Copy Docker command">copy</button></div>
 <pre class="cmd-body" data-copy-source="i-docker"><span class="p">$</span> docker run -d --name deadletter \
-    -p 1025:1025 -p 8025:8025 \
+    -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 \
     -v "$PWD/data:/data" \
-    peixotomdb/deadletter:latest</pre>
+    peixotomdb/deadletter:latest
+<span class="c"># bound to loopback: the API has no auth, keep it off the network</span></pre>
       </div>
 
       <div class="cmd">
-        <div class="cmd-head"><span>curl · verifies the checksum</span><button type="button" class="copy" data-copy="i-curl" aria-label="Copy curl install">copy</button></div>
-<pre class="cmd-body" data-copy-source="i-curl"><span class="p">$</span> curl -fsSL https://deadletter.dev/install.sh | bash
+        <div class="cmd-head"><span>curl · verifies the checksum · <a href={INSTALL_SH_SOURCE} class="link underline underline-offset-2" rel="noopener noreferrer" target="_blank">read the script first</a></span><button type="button" class="copy" data-copy="i-curl" aria-label="Copy curl install">copy</button></div>
+<pre class="cmd-body" data-copy-source="i-curl"><span class="p">$</span> curl -fsSL {INSTALL_SH} | bash
 <span class="p">$</span> deadletter up --smtp :1025 --kafka :9092 --redis :6379</pre>
       </div>
 
@@ -42,7 +43,7 @@ import { BREW_TAP, REPO, DOCKER_HUB, RELEASES } from '../lib/site';
     <div class="mt-8 grid sm:grid-cols-3 gap-4 text-[14px]" style="color:var(--muted)">
       <div class="border-t line pt-4">
         <div class="font-semibold" style="color:var(--fg)">Then</div>
-        <p class="mt-1.5">Point your SMTP client at <span class="code">localhost:1025</span>, no auth, no TLS. Send webhooks to <span class="code">localhost:8025/webhooks/anything</span>.</p>
+        <p class="mt-1.5">Point your SMTP client at <span class="code">localhost:1025</span>, no auth, no TLS. Send webhooks to <span class="code">localhost:8025/webhooks/anything</span>. Nothing here has authentication: keep it on localhost or behind a proxy that has.</p>
       </div>
       <div class="border-t line pt-4">
         <div class="font-semibold" style="color:var(--fg)">Kafka and Redis</div>
