@@ -12,8 +12,8 @@ interface Props {
 const withBase = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 const {
-  title = 'deadletter: local SMTP, Kafka, Redis and webhook inbox for developers',
-  description = 'deadletter is a local-first message inbox for developers. Capture SMTP email on :1025, browse Kafka topics and Schema Registry, inspect Redis keys and pub/sub, catch and replay webhooks, all in one UI at localhost:8025. One Go binary. Zero accidental deliveries.',
+  title = 'deadLetter: local SMTP, Kafka, Redis and webhook inbox for developers',
+  description = 'deadLetter is a local-first message inbox for developers. Capture SMTP email on :1025, browse Kafka topics and Schema Registry, inspect Redis keys and pub/sub, catch and replay webhooks, all in one UI at localhost:8025. One Go binary. Zero accidental deliveries.',
   image = withBase('og-image.png'),
   keywords = 'deadletter, dead letter, local smtp server, fake smtp, smtp capture, dev email inbox, mailhog alternative, mailpit alternative, mailcatcher alternative, kafka ui alternative, kafka inspector, kafka topic browser, schema registry avro, redis monitor, redis insight alternative, redis pub/sub viewer, webhook debugger, webhook testing, webhook.site alternative, smee alternative, hookdeck alternative, message observability, sse event stream, server sent events, go smtp server, docker smtp, homebrew dev tool, local development inbox, message broker ui, dead letter queue',
 } = Astro.props;
@@ -28,8 +28,8 @@ const jsonLd = {
     {
       '@type': 'SoftwareApplication',
       '@id': `${SITE_URL}#software`,
-      name: 'deadletter',
-      alternateName: ['deadLetter', 'dead letter', 'deadletter engine'],
+      name: 'deadLetter',
+      alternateName: ['deadletter', 'dead letter', 'deadletter engine'],
       applicationCategory: 'DeveloperApplication',
       applicationSubCategory: 'Message Observability',
       operatingSystem: 'macOS, Linux, Windows (via Docker)',
@@ -157,7 +157,7 @@ const jsonLd = {
           name: 'What is deadletter?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'deadletter is a local-first message inbox for developers. It captures SMTP email and webhooks, and browses Kafka topics and Redis pub/sub, all in a single UI at localhost:8025. It runs as one Go binary, Docker image or Homebrew formula, with zero outbound delivery by default. MIT licensed.',
+            text: 'deadLetter is a local-first message inbox for developers. It captures SMTP email and webhooks, and browses Kafka topics and Redis pub/sub, all in a single UI at localhost:8025. It runs as one Go binary, Docker image or Homebrew formula, with zero outbound delivery by default. MIT licensed.',
           },
         },
         {
@@ -165,7 +165,7 @@ const jsonLd = {
           name: 'How is deadletter different from MailHog, Mailpit, or MailCatcher?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'MailHog, Mailpit and MailCatcher only capture SMTP. deadletter does the same SMTP sink on port 1025, plus Kafka topic browsing with Schema Registry and Avro decoding, Redis key and pub/sub inspection, and a webhook inbox, all in one UI on localhost:8025.',
+            text: 'MailHog, Mailpit and MailCatcher only capture SMTP. deadLetter does the same SMTP sink on port 1025, plus Kafka topic browsing with Schema Registry and Avro decoding, Redis key and pub/sub inspection, and a webhook inbox, all in one UI on localhost:8025.',
           },
         },
         {
@@ -173,7 +173,7 @@ const jsonLd = {
           name: 'How is deadletter different from Kafka UI, RedisInsight, or webhook.site?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Those tools each cover one protocol. deadletter is the only local binary that covers SMTP, Kafka, Redis, and webhooks together, with no SaaS, signup, or telemetry.',
+            text: 'Those tools each cover one protocol. deadLetter is the only local binary that covers SMTP, Kafka, Redis, and webhooks together, with no SaaS, signup, or telemetry.',
           },
         },
         {
@@ -181,7 +181,7 @@ const jsonLd = {
           name: 'Is deadletter free to use?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. deadletter is open source under the MIT license. Source lives at github.com/peixotomdb/DeadLetter.',
+            text: 'Yes. deadLetter is open source under the MIT license. Source lives at github.com/peixotomdb/DeadLetter.',
           },
         },
         {
